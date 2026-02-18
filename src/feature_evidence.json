@@ -1,0 +1,79 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-a-reusable-site-wide-3d-floating-windows-ui-treatment-that-makes-key-page-sections-and-cards-feel-like-depth-layered-live-windows-subtle-perspective-hover-tilt-and-gentle-floating-motion-while-preserving-readability-and-the-existing-medical-glassmorphism-theme",
+      "featureTitle": "Implement a reusable site-wide “3D floating windows” UI treatment that makes key page sections and cards feel like depth-layered, live windows (subtle perspective, hover tilt, and gentle floating motion), while preserving readability and the existing medical glassmorphism theme.",
+      "files": [
+        "frontend/src/components/effects/FloatingWindow.tsx",
+        "frontend/src/components/effects/floatingWindowUtils.ts",
+        "frontend/src/hooks/usePrefersReducedMotion.ts",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-the-3d-floating-windows-treatment-across-the-main-user-facing-pages-home-about-services-contact-to-primary-content-windows-such-as-section-cards-service-cards-testimonial-cards-gallery-items-and-major-callouts-so-the-overall-website-feels-immersive-end-to-end",
+      "featureTitle": "Apply the 3D floating windows treatment across the main user-facing pages (Home, About, Services, Contact) to primary content “windows” such as section cards, service cards, testimonial cards, gallery items, and major callouts, so the overall website feels immersive end-to-end.",
+      "files": [
+        "frontend/src/components/about/CertificationsTimeline.tsx",
+        "frontend/src/components/about/ClinicStorySection.tsx",
+        "frontend/src/components/about/DentistIntroSection.tsx",
+        "frontend/src/components/contact/ContactForm.tsx",
+        "frontend/src/components/contact/MapEmbed.tsx",
+        "frontend/src/components/conversion/BeforeAfterGallery.tsx",
+        "frontend/src/components/conversion/EmergencyBanner.tsx",
+        "frontend/src/components/conversion/GoogleReviewsTestimonials.tsx",
+        "frontend/src/components/home/ServicesPreview.tsx",
+        "frontend/src/components/home/TestimonialsSlider.tsx",
+        "frontend/src/components/home/TrustBadges.tsx",
+        "frontend/src/components/services/ServiceCard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-motion-accessibility-and-performance-safeguards-for-the-floating-window-effect-including-honoring-reduced-motion-preferences-and-ensuring-the-effect-does-not-introduce-noticeable-scroll-interaction-jank",
+      "featureTitle": "Add motion/accessibility and performance safeguards for the floating-window effect, including honoring reduced-motion preferences and ensuring the effect does not introduce noticeable scroll/interaction jank.",
+      "files": [
+        "frontend/src/components/effects/FloatingWindow.tsx",
+        "frontend/src/hooks/usePrefersReducedMotion.ts",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

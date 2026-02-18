@@ -1,0 +1,22 @@
+{
+  "frontend/src/pages/ServicesPage.tsx": "Services page displaying all dental services in a grid with service cards, detail dialog, and booking navigation using URL search params instead of state.",
+  "frontend/src/pages/BookingPage.tsx": "Booking page that optionally reads preselected service ID from URL search params using non-strict search and passes it to the appointment form component.",
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup defining all routes without search validation on booking route to allow optional serviceId parameter.",
+  "frontend/src/hooks/usePrefersReducedMotion.ts": "React hook that detects and monitors the user's prefers-reduced-motion system setting, returning a boolean that updates when the setting changes.",
+  "frontend/src/components/effects/floatingWindowUtils.ts": "Utility functions for the floating window effect including value clamping, pointer type detection, and range mapping for smooth animations.",
+  "frontend/src/components/effects/FloatingWindow.tsx": "Reusable wrapper component that applies 3D floating window treatment with perspective, hover tilt (on pointer devices), and gentle idle float animation while respecting reduced motion preferences.",
+  "frontend/src/index.css": "Global styles with OKLCH color system, glassmorphism utilities, and 3D floating window animations including gentle float keyframes and depth shadows with reduced motion support.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with floating window shadow utilities and gentle-float animation keyframes for the 3D effect system.",
+  "frontend/src/components/home/TrustBadges.tsx": "Trust badges section displaying clinic statistics in a grid of floating window cards with icons and values.",
+  "frontend/src/components/home/ServicesPreview.tsx": "Services preview section showing first 6 services in a grid of floating window cards with booking navigation.",
+  "frontend/src/components/home/TestimonialsSlider.tsx": "Testimonials carousel with floating window cards displaying patient reviews and star ratings.",
+  "frontend/src/components/conversion/GoogleReviewsTestimonials.tsx": "Patient reviews grid section with floating window cards showing testimonials and ratings.",
+  "frontend/src/components/conversion/BeforeAfterGallery.tsx": "Before/after smile transformation gallery with two floating window cards displaying comparison images.",
+  "frontend/src/components/conversion/EmergencyBanner.tsx": "Emergency dental services banner with floating window alert containing call-to-action button.",
+  "frontend/src/components/about/ClinicStorySection.tsx": "Clinic story section with floating window card containing the practice's history and mission.",
+  "frontend/src/components/about/DentistIntroSection.tsx": "Team introduction section with three floating window cards highlighting expertise, learning, and patient care values.",
+  "frontend/src/components/about/CertificationsTimeline.tsx": "Timeline of clinic milestones displayed as floating window cards with year, title, and description.",
+  "frontend/src/components/services/ServiceCard.tsx": "Individual service card component wrapped in floating window effect displaying service details with view and book actions.",
+  "frontend/src/components/contact/ContactForm.tsx": "Contact form wrapped in floating window displaying input fields for name, phone, email, and message with submission handling.",
+  "frontend/src/components/contact/MapEmbed.tsx": "Embedded map component wrapped in floating window showing clinic location via iframe."
+}

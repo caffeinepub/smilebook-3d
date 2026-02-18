@@ -1,0 +1,142 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "SmileBook 3D — Site-wide 3D Floating Windows UI Effect",
+  "requirements": [
+    {
+      "id": "REQ-14",
+      "summary": "Create a reusable, site-wide “3D floating windows” treatment (subtle perspective, hover tilt, gentle idle float) that complements the existing medical glassmorphism theme and preserves readability.",
+      "acceptanceCriteria": [
+        "A reusable component or set of utilities exists to apply the floating-window effect consistently across the site (not a one-off per page).",
+        "The effect includes (at minimum) subtle perspective + hover tilt on pointer devices and a gentle idle float animation.",
+        "The effect does not harm text readability (no aggressive rotations; content remains legible at all times).",
+        "The existing theme (soft white/light blue/teal + glass) remains consistent; the new effect visually complements it."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/effects/FloatingWindow.tsx",
+          "operation": "create",
+          "description": "Create a reusable wrapper component that applies a “3D floating window” treatment to its children via perspective, subtle hover tilt on pointer devices, and an idle float animation. Ensure the wrapper composes existing shadcn Card usage (no modifications under frontend/src/components/ui)."
+        },
+        {
+          "path": "frontend/src/components/effects/floatingWindowUtils.ts",
+          "operation": "create",
+          "description": "Add small shared utilities for the floating-window effect (e.g., clamping tilt values, pointer-type detection helpers) to keep the component lean and ensure consistent behavior across the site."
+        },
+        {
+          "path": "frontend/src/hooks/usePrefersReducedMotion.ts",
+          "operation": "create",
+          "description": "Add a hook to detect prefers-reduced-motion and expose a boolean used by FloatingWindow to disable/minimize motion while keeping layout unchanged."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add CSS utilities for the floating-window effect that preserve the existing glassmorphism look: perspective context helpers, GPU-friendly transform defaults, and a gentle idle float keyframe that does not reduce readability. Include a prefers-reduced-motion media rule to disable/minimize the float animation globally for the effect."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind with any needed keyframes/animations (if used via class names) and/or theme tokens for subtle depth shadows so the floating-window effect can be applied consistently without inline styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Apply the floating-window treatment across Home, About, Services, and Contact pages to primary content windows (section cards, service cards, testimonial cards, gallery items, and major callouts) without changing routing or requiring admin adoption.",
+      "acceptanceCriteria": [
+        "Home page: multiple sections that currently render Card-based content (e.g., trust badges, services preview, testimonials) visibly use the floating-window treatment.",
+        "Services page: service cards use the floating-window treatment.",
+        "About and Contact pages: key card/section surfaces use the floating-window treatment.",
+        "Admin pages are not required to adopt the effect unless it is trivial to apply without reducing usability."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/home/TrustBadges.tsx",
+          "operation": "modify",
+          "description": "Wrap each shadcn Card used for trust badges with the new FloatingWindow component so each badge reads as a depth-layered live window while preserving legibility."
+        },
+        {
+          "path": "frontend/src/components/home/ServicesPreview.tsx",
+          "operation": "modify",
+          "description": "Apply FloatingWindow to the service preview cards (compose around existing shadcn Card) so the grid feels immersive end-to-end."
+        },
+        {
+          "path": "frontend/src/components/home/TestimonialsSlider.tsx",
+          "operation": "modify",
+          "description": "Apply FloatingWindow to each testimonial card within the carousel, ensuring transforms do not interfere with carousel layout/controls."
+        },
+        {
+          "path": "frontend/src/components/conversion/GoogleReviewsTestimonials.tsx",
+          "operation": "modify",
+          "description": "Apply FloatingWindow to each testimonial card in the reviews grid, keeping the glass/medical theme consistent."
+        },
+        {
+          "path": "frontend/src/components/conversion/BeforeAfterGallery.tsx",
+          "operation": "modify",
+          "description": "Apply FloatingWindow to the Before/After gallery cards so the image windows adopt subtle depth while maintaining image clarity."
+        },
+        {
+          "path": "frontend/src/components/conversion/EmergencyBanner.tsx",
+          "operation": "modify",
+          "description": "Apply FloatingWindow (or a compatible variant/class of the same system) to the main Alert surface so the major callout matches the floating windows treatment without reducing urgency/readability."
+        },
+        {
+          "path": "frontend/src/components/about/ClinicStorySection.tsx",
+          "operation": "modify",
+          "description": "Wrap the story Card in FloatingWindow to give the About page a consistent floating-window section surface."
+        },
+        {
+          "path": "frontend/src/components/about/DentistIntroSection.tsx",
+          "operation": "modify",
+          "description": "Apply FloatingWindow to the three team/values cards so the About page card grid participates in the 3D floating windows treatment."
+        },
+        {
+          "path": "frontend/src/components/about/CertificationsTimeline.tsx",
+          "operation": "modify",
+          "description": "Apply FloatingWindow to each milestone Card so timeline items feel like layered windows while maintaining text readability."
+        },
+        {
+          "path": "frontend/src/components/services/ServiceCard.tsx",
+          "operation": "modify",
+          "description": "Apply FloatingWindow to the service Card component so it propagates automatically to the Services page grid without per-page duplication."
+        },
+        {
+          "path": "frontend/src/components/contact/ContactForm.tsx",
+          "operation": "modify",
+          "description": "Wrap the contact form Card with FloatingWindow so the form surface feels like a floating window while keeping inputs stable and usable."
+        },
+        {
+          "path": "frontend/src/components/contact/MapEmbed.tsx",
+          "operation": "modify",
+          "description": "Apply FloatingWindow to the map container so the embedded map reads as a floating window without impacting iframe sizing or scroll/gesture handling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Add accessibility and performance safeguards: honor reduced motion, use GPU-friendly transforms, and degrade gracefully on mobile/touch to avoid jank.",
+      "acceptanceCriteria": [
+        "If the user has prefers-reduced-motion enabled, the floating/tilt animations are disabled or significantly minimized while keeping the layout intact.",
+        "Animations use GPU-friendly transforms (translate/rotate) and do not trigger layout thrashing.",
+        "The site remains responsive on mobile; effects degrade gracefully on touch devices (e.g., no mandatory hover interactions)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/effects/FloatingWindow.tsx",
+          "operation": "modify",
+          "description": "Add motion/performance safeguards: disable or minimize idle float/tilt when prefers-reduced-motion is enabled; avoid layout reads/writes loops; implement pointer tilt using requestAnimationFrame and transform-only updates; disable hover tilt on coarse pointers/touch devices and keep a static, readable presentation."
+        },
+        {
+          "path": "frontend/src/hooks/usePrefersReducedMotion.ts",
+          "operation": "modify",
+          "description": "Ensure the reduced-motion hook is robust (subscribes to media query changes) so the floating-window effect updates immediately when OS settings change."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add/adjust reduced-motion CSS handling for the floating-window classes (e.g., disable animations under prefers-reduced-motion) and ensure transforms are GPU-friendly (transform-only animations, will-change where appropriate) to prevent scroll/interaction jank."
+        }
+      ]
+    }
+  ]
+}

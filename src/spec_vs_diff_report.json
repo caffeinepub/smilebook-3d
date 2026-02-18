@@ -1,0 +1,70 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-18T11:45:49.963Z",
+  "summary": "Diff adds a reusable FloatingWindow wrapper + utilities and applies it to many Card-based sections across About, Contact, Home, and Services, with reduced-motion and coarse-pointer safeguards. However, the diff summary does not clearly show CSS implementations for the referenced floating-window classes (float/shadow), and it includes unrequested routing/search-param behavior changes plus broader global theme/palette edits.",
+  "missing_requirements": [
+    {
+      "id": "REQ-14",
+      "requirement": "The floating-window effect includes (at minimum) subtle perspective + hover tilt on pointer devices and a gentle idle float animation.",
+      "reason": "Hover tilt + perspective are implemented in FloatingWindow.tsx, but the idle float animation is only referenced via the CSS class name `floating-window-float` and is not shown/verified in the provided CSS/Tailwind snippets (diff is truncated, and the shown CSS defines `.animate-float` but not `floating-window-float`).",
+      "evidence": [
+        "frontend/src/components/effects/FloatingWindow.tsx",
+        "frontend/src/index.css (truncated)",
+        "frontend-file-summaries.txt"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "A reusable component or set of utilities exists to apply the floating-window effect consistently across the site.",
+      "reason": "A reusable component exists, but multiple usages rely on nonstandard class names like `floating-window-shadow` / `floating-window-container` whose definitions are not visible in the provided diff snippets, so consistent styling can’t be confirmed from the evidence shown.",
+      "evidence": [
+        "frontend/src/components/effects/FloatingWindow.tsx",
+        "frontend/src/components/home/TrustBadges.tsx",
+        "frontend/src/components/home/ServicesPreview.tsx",
+        "frontend/src/components/services/ServiceCard.tsx",
+        "frontend/src/index.css (truncated)",
+        "frontend/tailwind.config.js (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Changed routing/search-param behavior for booking/services flow (e.g., using URL search params and relaxing search validation).",
+      "reason": "BuildRequest is UI-only and explicitly lists “Adding new pages or changing the existing routing structure” as a non-goal; these navigation/routing behavior adjustments were not requested as part of the floating windows UI treatment.",
+      "evidence": [
+        "frontend-file-summaries.txt (frontend/src/pages/ServicesPage.tsx, frontend/src/pages/BookingPage.tsx, frontend/src/App.tsx)"
+      ]
+    },
+    {
+      "description": "Broad global theme/palette changes in CSS variables and Tailwind color definitions beyond the floating-window effect itself.",
+      "reason": "The request is specifically to add a 3D floating windows treatment while preserving the existing medical glassmorphism theme; large-scale palette variable rewrites and Tailwind color remapping are not explicitly requested in REQ-14/15/16.",
+      "evidence": [
+        "frontend/src/index.css (truncated)",
+        "frontend/tailwind.config.js (truncated)"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/about/CertificationsTimeline.tsx",
+    "frontend/src/components/about/ClinicStorySection.tsx",
+    "frontend/src/components/about/DentistIntroSection.tsx",
+    "frontend/src/components/contact/ContactForm.tsx",
+    "frontend/src/components/contact/MapEmbed.tsx",
+    "frontend/src/components/conversion/BeforeAfterGallery.tsx",
+    "frontend/src/components/conversion/EmergencyBanner.tsx",
+    "frontend/src/components/conversion/GoogleReviewsTestimonials.tsx",
+    "frontend/src/components/effects/FloatingWindow.tsx",
+    "frontend/src/components/effects/floatingWindowUtils.ts",
+    "frontend/src/components/home/ServicesPreview.tsx",
+    "frontend/src/components/home/TestimonialsSlider.tsx",
+    "frontend/src/components/home/TrustBadges.tsx",
+    "frontend/src/components/services/ServiceCard.tsx",
+    "frontend/src/hooks/usePrefersReducedMotion.ts",
+    "frontend/src/index.css",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

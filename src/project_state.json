@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Modern, high-converting 3D dentist appointment booking website with responsive UI, SEO/performance/accessibility focus, services pages/modals, appointment booking backend with admin panel and database storage; add a site-wide 3D “floating windows” UI treatment to make the website feel more live/immersive. Build explicitly excludes external notifications (no email/SMS/WhatsApp).",
+  "architectural_notes": [
+    "Do not implement external messaging/notifications (email/SMS/WhatsApp); keep all workflows internal to the site.",
+    "Backend requires database integration for appointments and contact messages with server-side validation and double-booking protection.",
+    "Admin area must be authentication-protected (basic auth) and support exporting patient/appointment data."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-a-consistent-modern-medical-grade-visual-theme-across-the-entire-site-using-a-soft-white-light-blue-and-teal-palette-subtle-glassmorphism-and-clean-typography-ensure-a-coherent-layout-system-spacing-sections-cards-buttons-that-stays-consistent-on-all-pages",
+      "title": "Implement a consistent modern, medical-grade visual theme across the entire site using a soft white, light blue, and teal palette, subtle glassmorphism, and clean typography; ensure a coherent layout system (spacing, sections, cards, buttons) that stays consistent on all pages.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-seo-friendly-fast-loading-multi-page-site-structure-with-dedicated-routes-for-home-about-services-contact-and-admin-include-accessible-semantic-html-structure-and-basic-metadata-per-page-title-description",
+      "title": "Create an SEO-friendly, fast-loading multi-page site structure with dedicated routes for Home, About, Services, Contact, and Admin; include accessible semantic HTML structure and basic metadata per page (title/description).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-homepage-with-a-3d-hero-section-featuring-an-animated-dentist-clinic-scene-three-js-via-react-three-fiber-headline-text-book-your-perfect-smile-appointment-in-minutes-and-cta-buttons-book-appointment-call-now-whatsapp-chat-ui-only-add-trust-badges-ratings-a-patient-testimonials-slider-and-quick-services-preview-cards",
+      "title": "Build the Homepage with a 3D hero section featuring an animated dentist/clinic scene (Three.js via React Three Fiber), headline text “Book Your Perfect Smile Appointment in Minutes”, and CTA buttons: Book Appointment, Call Now, WhatsApp Chat (UI only). Add trust badges, ratings, a patient testimonials slider, and quick services preview cards.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-about-page-with-clinic-story-mission-dentist-introduction-a-3d-avatar-clinic-illustration-section-and-a-certifications-experience-timeline-component",
+      "title": "Create the About page with clinic story/mission, dentist introduction, a 3D avatar/clinic illustration section, and a certifications/experience timeline component.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-services-page-showing-service-cards-with-icons-pricing-and-a-booking-cta-for-teeth-cleaning-root-canal-treatment-dental-implants-braces-aligners-teeth-whitening-kids-dentistry-each-service-must-open-a-detail-modal-or-dedicated-detail-page-with-description-benefits-time-duration-cost-estimate-and-book-button",
+      "title": "Create the Services page showing service cards with icons, pricing, and a booking CTA for: Teeth Cleaning, Root Canal Treatment, Dental Implants, Braces & Aligners, Teeth Whitening, Kids Dentistry. Each service must open a detail modal or dedicated detail page with description, benefits, time duration, cost estimate, and Book button.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-appointment-booking-flow-with-a-frontend-form-that-collects-name-phone-number-email-selected-service-selected-date-time-calendar-time-picker-and-message-validate-inputs-on-the-client-and-submit-to-the-backend-for-storage",
+      "title": "Implement an appointment booking flow with a frontend form that collects: Name, Phone number, Email, Selected service, Selected date & time (calendar/time picker), and Message. Validate inputs on the client and submit to the backend for storage.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-secure-login-protected-admin-dashboard-using-internet-identity-sign-in-and-an-allowlist-based-admin-authorization-model-admin-features-must-include-view-appointments-approve-cancel-mark-completed-dashboard-analytics-total-bookings-today-s-visits-and-csv-export-of-appointment-data",
+      "title": "Create a secure login-protected Admin dashboard using Internet Identity sign-in and an allowlist-based admin authorization model. Admin features must include: view appointments, approve/cancel/mark completed, dashboard analytics (total bookings, today’s visits), and CSV export of appointment data.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-admin-management-screens-to-create-update-delete-service-definitions-name-icon-price-duration-description-benefits-and-testimonials-store-these-entities-in-the-backend-and-render-them-on-public-pages",
+      "title": "Add admin management screens to create/update/delete service definitions (name, icon, price, duration, description/benefits) and testimonials; store these entities in the backend and render them on public pages.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-conversion-focused-sections-before-after-smile-gallery-google-reviews-style-testimonials-layout-faq-accordion-treatments-cost-pain-recovery-emergency-contact-banner-and-insurance-partner-logos-section",
+      "title": "Add conversion-focused sections: before/after smile gallery, Google-reviews style testimonials layout, FAQ accordion (treatments/cost/pain/recovery), emergency contact banner, and insurance partner logos section.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-contact-page-with-clinic-contact-details-phone-email-working-hours-an-embedded-interactive-map-area-via-configurable-embed-url-and-a-contact-form-connected-to-the-backend-to-store-inquiries-for-admin-review",
+      "title": "Create the Contact page with clinic contact details (phone/email/working hours), an embedded interactive map area (via configurable embed URL), and a contact form connected to the backend to store inquiries for admin review.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-app-explicitly-excludes-external-notifications-do-not-implement-email-confirmations-sms-or-whatsapp-messaging-any-corresponding-ui-elements-e-g-whatsapp-cta-must-not-send-messages-externally-and-should-behave-as-non-notification-ui-e-g-informational-placeholder-or-simple-link-if-configured-without-api-integration",
+      "title": "Ensure the app explicitly excludes external notifications: do not implement email confirmations, SMS, or WhatsApp messaging. Any corresponding UI elements (e.g., WhatsApp CTA) must not send messages externally and should behave as non-notification UI (e.g., informational, placeholder, or simple link if configured without API integration).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-required-static-visual-assets-placed-in-frontend-public-assets-generated-and-render-them-in-the-ui-where-relevant-hero-icons-gallery-logos",
+      "title": "Generate and include required static visual assets (placed in frontend/public/assets/generated) and render them in the UI where relevant (hero, icons, gallery, logos).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-reusable-site-wide-3d-floating-windows-ui-treatment-that-makes-key-page-sections-and-cards-feel-like-depth-layered-live-windows-subtle-perspective-hover-tilt-and-gentle-floating-motion-while-preserving-readability-and-the-existing-medical-glassmorphism-theme",
+      "title": "Implement a reusable site-wide “3D floating windows” UI treatment that makes key page sections and cards feel like depth-layered, live windows (subtle perspective, hover tilt, and gentle floating motion), while preserving readability and the existing medical glassmorphism theme.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-the-3d-floating-windows-treatment-across-the-main-user-facing-pages-home-about-services-contact-to-primary-content-windows-such-as-section-cards-service-cards-testimonial-cards-gallery-items-and-major-callouts-so-the-overall-website-feels-immersive-end-to-end",
+      "title": "Apply the 3D floating windows treatment across the main user-facing pages (Home, About, Services, Contact) to primary content “windows” such as section cards, service cards, testimonial cards, gallery items, and major callouts, so the overall website feels immersive end-to-end.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-motion-accessibility-and-performance-safeguards-for-the-floating-window-effect-including-honoring-reduced-motion-preferences-and-ensuring-the-effect-does-not-introduce-noticeable-scroll-interaction-jank",
+      "title": "Add motion/accessibility and performance safeguards for the floating-window effect, including honoring reduced-motion preferences and ensuring the effect does not introduce noticeable scroll/interaction jank.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build responsive 3D dentist marketing website UI (clean medical design, soft white/light blue/teal palette, subtle glassmorphism, smooth 3D animations/icons) with SEO-friendly structure and fast performance",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Create Homepage with 3D hero scene, headline/CTAs (Book Appointment/Call Now/WhatsApp Chat UI only), trust badges, ratings, testimonials slider, and services preview cards",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Create About Us page (clinic story/mission, dentist intro, 3D avatar/illustration, certifications and experience timeline)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create Services page with service cards (icons, pricing, booking CTA) and service detail modal/page (description, benefits, duration, cost estimate, book button)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Implement appointment booking system: frontend form (name/phone/email/service/date-time/message) + backend storage in database + double-booking prevention",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Build secure admin dashboard: login-protected, view/approve/cancel/complete appointments, basic analytics (total bookings/today’s visits), manage services/pricing, manage testimonials, export patient data",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add conversion sections: before/after gallery, Google-reviews style testimonials, FAQ accordion, emergency contact banner, insurance partner logos",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Create Contact page with interactive map, clinic contact details/hours, and backend-connected contact form",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Exclude external notifications: no email confirmations, no SMS, no WhatsApp messaging (internal-only flow)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Implement backend appointment management in the single Motoko actor: persist appointments, enforce prevention of double booking for the same service/time slot, and support status transitions (Pending, Approved, Cancelled, Completed).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Add a full-site 3D “floating windows” UI effect (depth/parallax/hover motion) to make the website feel more live and immersive across pages/sections",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "SmileBook 3D",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

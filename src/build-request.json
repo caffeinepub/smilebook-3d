@@ -1,0 +1,90 @@
+{
+  "kind": "build_request",
+  "title": "Add site-wide 3D floating windows UI effect",
+  "projectName": "SmileBook 3D",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-14",
+      "text": "Implement a reusable site-wide “3D floating windows” UI treatment that makes key page sections and cards feel like depth-layered, live windows (subtle perspective, hover tilt, and gentle floating motion), while preserving readability and the existing medical glassmorphism theme.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Make full website 3D floating windows add feel like live website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A reusable component or set of utilities exists to apply the floating-window effect consistently across the site (not a one-off per page).",
+        "The effect includes (at minimum) subtle perspective + hover tilt on pointer devices and a gentle idle float animation.",
+        "The effect does not harm text readability (no aggressive rotations; content remains legible at all times).",
+        "The existing theme (soft white/light blue/teal + glass) remains consistent; the new effect visually complements it."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Apply the 3D floating windows treatment across the main user-facing pages (Home, About, Services, Contact) to primary content “windows” such as section cards, service cards, testimonial cards, gallery items, and major callouts, so the overall website feels immersive end-to-end.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Make full website 3D floating windows add feel like live website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home page: multiple sections that currently render Card-based content (e.g., trust badges, services preview, testimonials) visibly use the floating-window treatment.",
+        "Services page: service cards use the floating-window treatment.",
+        "About and Contact pages: key card/section surfaces use the floating-window treatment.",
+        "Admin pages are not required to adopt the effect unless it is trivial to apply without reducing usability."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Add motion/accessibility and performance safeguards for the floating-window effect, including honoring reduced-motion preferences and ensuring the effect does not introduce noticeable scroll/interaction jank.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Make full website 3D floating windows add feel like live website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If the user has prefers-reduced-motion enabled, the floating/tilt animations are disabled or significantly minimized while keeping the layout intact.",
+        "Animations use GPU-friendly transforms (translate/rotate) and do not trigger layout thrashing.",
+        "The site remains responsive on mobile; effects degrade gracefully on touch devices (e.g., no mandatory hover interactions)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify files under frontend/src/components/ui (compose existing shadcn components instead).",
+    "Do not modify any paths listed as immutable in SYSTEM_CONTEXT (e.g., frontend/src/hooks/useInternetIdentity.ts(x), frontend/src/hooks/useActor.ts, frontend/src/main.tsx).",
+    "Do not add any external notification/messaging integrations (no email/SMS/WhatsApp APIs); existing WhatsApp CTA must remain UI-only.",
+    "Backend behavior and schema should remain unchanged for this request (UI-only enhancement)."
+  ],
+  "nonGoals": [
+    "Adding new pages or changing the existing routing structure.",
+    "Replacing the existing Three.js hero scene with a new 3D scene.",
+    "Implementing real-time features, chat, or any external integrations to make the site feel “live”.",
+    "Reworking admin workflows or backend appointment/contact logic."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}
